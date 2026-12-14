@@ -1,0 +1,64 @@
+{
+  "id": "apick-job-page-snapshot",
+  "bin": "job-page-snapshot",
+  "title": "링크드인 채용공고 요약",
+  "description": "채용공고 URL 의 직무·회사·지역·게시일을 표로 모아 채용 시장 동향을 봅니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "url"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/linkedin_job",
+      "params": {
+        "url": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "직무",
+      "path": [
+        "title",
+        "job_title"
+      ]
+    },
+    {
+      "name": "회사",
+      "path": [
+        "company",
+        "company_name"
+      ]
+    },
+    {
+      "name": "지역",
+      "path": [
+        "location"
+      ]
+    },
+    {
+      "name": "게시일",
+      "path": [
+        "posted",
+        "posted_at",
+        "date"
+      ]
+    },
+    {
+      "name": "형태",
+      "path": [
+        "employment_type",
+        "type"
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "count_by",
+      "col": "형태"
+    }
+  ]
+}

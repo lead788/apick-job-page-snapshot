@@ -1,0 +1,39 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "https://www.linkedin.com/jobs/view/123"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/linkedin_job": {
+      "title": "백엔드 개발자",
+      "company": "예시주식회사",
+      "location": "서울",
+      "posted": "2026-11-20",
+      "employment_type": "정규직",
+      "cost": 30
+    }
+  },
+  "expect": {
+    "직무": "백엔드 개발자",
+    "형태": "정규직"
+  },
+  "expectedRows": [
+    {
+      "입력값": "https://www.linkedin.com/jobs/view/123",
+      "직무": "백엔드 개발자",
+      "회사": "예시주식회사",
+      "지역": "서울",
+      "게시일": "2026-11-20",
+      "형태": "정규직",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/linkedin_job"
+  ],
+  "expectedFirstParams": {
+    "url": "https://www.linkedin.com/jobs/view/123"
+  }
+}
